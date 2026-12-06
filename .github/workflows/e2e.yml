@@ -1,0 +1,59 @@
+name: e2e
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 5 * * 1' # Monday morning, catches upstream app changes
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out tests
+        uses: actions/checkout@v4
+        with:
+          path: ebank-qa
+
+      # The app is a separate repo. Pin a commit here if upstream starts
+      # moving faster than the tests.
+      - name: Check out the app under test
+        uses: actions/checkout@v4
+        with:
+          repository: selenide/ebank
+          path: ebank-app
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install app
+        working-directory: ebank-app
+        run: npm ci
+
+      - name: Install tests
+        working-directory: ebank-qa
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Typecheck
+        working-directory: ebank-qa
+        run: npm run typecheck
+
+      - name: Run tests
+        working-directory: ebank-qa
+        env:
+          EBANK_APP_DIR: ${{ github.workspace }}/ebank-app
+        run: npx playwright test
+
+      - name: Upload report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: ebank-qa/playwright-report
+          retention-days: 14
