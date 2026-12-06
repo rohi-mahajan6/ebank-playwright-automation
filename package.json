@@ -1,0 +1,22 @@
+{
+  "name": "ebank-qa",
+  "version": "1.0.0",
+  "description": "Playwright + TypeScript UI test suite for the e-Bank demo app",
+  "scripts": {
+    "test": "playwright test",
+    "typecheck": "tsc --noEmit",
+    "report": "playwright show-report",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:headed": "playwright test --headed"
+  },
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "@types/pdf-parse": "^1.1.5",
+    "pdf-parse": "^1.1.1",
+    "typescript": "^7.0.2",
+    "xlsx": "^0.18.5"
+  },
+  "license": "MIT"
+}
