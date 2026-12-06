@@ -1,14 +1,14 @@
 import fs from 'node:fs/promises';
 import * as XLSX from 'xlsx';
-// The package's index.js runs a self-test when there's no parent module, so
-// go straight to the implementation.
-// eslint-disable-next-line @typescript-eslint/no-require-imports
-const pdfParse: (buf: Buffer) => Promise<{ text: string; numpages: number }> = require('pdf-parse/lib/pdf-parse.js');
 
+// unpdf ships a current pdf.js. I started with pdf-parse 1.1.1, but its
+// bundled pdf.js is from 2018 and randomly threw "bad XRef entry" on jsPDF
+// output. unpdf is ESM-only, hence the dynamic import.
 export async function readPdf(filePath: string) {
   const buf = await fs.readFile(filePath);
-  const parsed = await pdfParse(buf);
-  return { buffer: buf, text: parsed.text, pages: parsed.numpages };
+  const { extractText } = await import('unpdf');
+  const { text, totalPages } = await extractText(new Uint8Array(buf), { mergePages: true });
+  return { buffer: buf, text, pages: totalPages };
 }
 
 export interface ExcelStatementRow {

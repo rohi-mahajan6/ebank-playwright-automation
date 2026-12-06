@@ -13,9 +13,8 @@
   "devDependencies": {
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
-    "@types/pdf-parse": "^1.1.5",
-    "pdf-parse": "^1.1.1",
     "typescript": "^7.0.2",
+    "unpdf": "^2.2.3",
     "xlsx": "^0.18.5"
   },
   "license": "MIT"
