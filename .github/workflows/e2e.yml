@@ -14,19 +14,19 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Check out tests
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: ebank-qa
 
       # The app is a separate repo. Pin a commit here if upstream starts
       # moving faster than the tests.
       - name: Check out the app under test
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: selenide/ebank
           path: ebank-app
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
 
@@ -52,7 +52,7 @@ jobs:
 
       - name: Upload report
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-report
           path: ebank-qa/playwright-report
